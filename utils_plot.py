@@ -176,13 +176,19 @@ def barplot_at_d(
 
 def add_closest_iter(df, checkpoint_run_name, bsz):
     # TODO: add docstrings
+    
+    v = variants_df.loc[
+        variants_df["run"] == checkpoint_run_name,
+        ["target", "closest_iter"],
+    ]
+    v.rename(columns={'target': 'tokens_B'}, inplace=True)
+    v['tokens_B'] = (v['tokens_B'] / 1e9).astype(int)
+    v.drop_duplicates(inplace=True)
+
     df = df.merge(
-        variants_df.loc[
-            variants_df["run"] == checkpoint_run_name,
-            ["id", "closest_iter"],
-        ],
-        left_on="merge",
-        right_on="id",
+        v,
+        left_on="merge_tokens_B",
+        right_on="tokens_B",
         how="left",
         validate="many_to_one",
     )

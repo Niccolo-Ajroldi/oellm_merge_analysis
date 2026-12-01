@@ -96,7 +96,7 @@ def clean_scores(df, job_col):
 def avg_score(df, groupby_col):
     """Average across downstream tasks, for each `job_name`"""
     return (
-        df.groupby(groupby_col,as_index=False)['score']
+        df.groupby(groupby_col, as_index=False)['score']
             .mean()
             .rename(columns={'score': 'avg_score'})
         )
